@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADIDAS // HYPED ENERGY</title>
+    <!-- Added Animate.css for quick entrance animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Intense, bold athletic font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&display=swap">
+
+    <style>
+        /* --- HIGH ENERGY ADIDAS DESIGN SYSTEM --- */
+        :root {
+            --bg-dark: #050505;
+            --neon-green: #00ffcc;
+            --neon-pink: #ff0055;
+            --adidas-white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--adidas-white);
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- HYPER-ACTIVE NAVIGATION BAR --- */
+        ul {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(90deg, rgba(0,0,0,0.95), rgba(15,15,15,0.95));
+            backdrop-filter: blur(10px);
+            list-style-type: none;
+            margin: 0;
+            padding: 15px 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 3px solid var(--neon-green);
+            box-shadow: 0 5px 30px rgba(0, 255, 204, 0.2);
+        }
+
+        ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            display: block;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-style: italic;
+            letter-spacing: 1px;
+            transform: skewX(-12deg); /* Iconic Adidas angle */
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        ul li a:hover {
+            background-color: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-green);
+            transform: skewX(-12deg) scale(1.15) translateY(-2px);
+        }
+
+        /* --- ACTIVE SECTIONS WITH BACKGROUND STRIPES --- */
+        .section {
+            padding: 140px 20px 80px 20px;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-sizing: border-box;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+            overflow: hidden;
+        }
+
+        /* Diagonal lines running in background */
+        .section::before {
+            content: "READY / STEADY / GO";
+            position: absolute;
+            font-size: 12rem;
+            font-weight: 900;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.02);
+            white-space: nowrap;
+            top: 20%;
+            left: -10%;
+            transform: rotate(-10deg);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Alternate colors for hype */
+        .section:nth-child(even) {
+            background: linear-gradient(180deg, #0d0d0d 0%, #161616 100%);
+        }
+
+        /* --- LOUD TYPOGRAPHY --- */
+        .section h1 {
+            font-size: 5.5rem;
+            text-transform: uppercase;
+            font-style: italic;
+            letter-spacing: -3px;
+            margin: 0 0 10px 0;
+            color: var(--adidas-white);
+            transform: skewX(-10deg);
+            text-shadow: 4px 4px 0px var(--neon-pink);
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .section:hover h1 {
+            text-shadow: 5px 5px 0px var(--neon-green);
+            transform: skewX(-12deg) scale(1.05);
+        }
+
+        .section p {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 40px;
+            z-index: 2;
+        }
+
+        /* --- PRODUCT GRIDS & CONTAINER --- */
+        .product-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        /* --- KINETIC IMAGE HOVER EFFECTS --- */
+        .hover-jump {
+            background: #fff;
+            padding: 15px;
+            border: 5px solid var(--adidas-white);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            max-height: 350px;
+            object-fit: contain;
+        }
+
+        /* Electric pop on product hover */
+        .hover-jump:hover {
+            transform: translateY(-25px) rotate(3deg) scale(1.08);
+            border-color: var(--neon-green);
+            box-shadow: 0 30px 60px rgba(0, 255, 204, 0.4);
+            filter: brightness(1.05);
+        }
+
+        /* Special Treatment for the 2nd image to tilt counter-clockwise */
+        .product-wrapper img:nth-child(2):hover {
+            transform: translateY(-25px) rotate(-3deg) scale(1.08);
+            border-color: var(--neon-pink);
+            box-shadow: 0 30px 60px rgba(255, 0, 85, 0.4);
+        }
+
+        /* --- LOGO ROTATION --- */
+        .logo-spin {
+            filter: invert(1);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin-top: 20px;
+        }
+
+        .logo-spin:hover {
+            transform: scale(1.3) rotate(-15deg);
+            filter: invert(1) drop-shadow(0 0 25px var(--neon-green));
+        }
+
+        /* --- ACTION-PACKED VIDEO SCREEN --- */
+        .video-container {
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            border: 6px solid var(--adidas-white);
+            transform: skewX(-3deg);
+            overflow: hidden;
+            background: #000;
+            transition: all 0.3s ease;
+            max-width: 900px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .video-container:hover {
+            border-color: var(--neon-green);
+            transform: skewX(-1deg) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 255, 204, 0.3);
+        }
+
+        .video-container iframe {
+            display: block;
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* --- FLASHING BACK TO TOP ROCKET BUTTON --- */
+        #topBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--neon-pink);
+            color: white;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            font-weight: 900;
+            transform: skewX(-10deg);
+            box-shadow: 0 10px 25px rgba(255, 0, 85, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        #topBtn:hover {
+            background: var(--neon-green);
+            color: black;
+            transform: skewX(-10deg) translateY(-15px) scale(1.2);
+            box-shadow: 0 20px 40px rgba(0, 255, 204, 0.6);
+        }
+
+        /* Quick Responsive fixes */
+        @media (max-width: 768px) {
+            .section h1 { font-size: 3.5rem; }
+            ul { flex-wrap: wrap; padding: 5px; }
+            ul li a { padding: 8px 12px; font-size: 0.8rem; }
+            .video-container iframe { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hyper-Active Navigation Bar -->
+    <ul>
+        <li><a href="#adidasdiv">Adidas</a></li>
+        <li><a href="#shoesdiv">Shoes</a></li>
+        <li><a href="#shirtsdiv">Shirts</a></li>
+        <li><a href="#videomessidiv">Video</a></li>
+        <li><a href="#bagsdiv">Bags</a></li>
+        <li><a href="#pantsdiv">Pants</a></li>
+        <li><a href="#hatsdiv">Hats</a></li>
+        <li><a href="#ballsdiv">balls</a></li>
+        <li><a href="#paragraphdiv">paragraph</a></li>
+    </ul>
+
+    <!-- Brand Intro -->
+    <div id="adidasdiv" class="section">
+        <h1 class="animate__animated animate__flash">Adidas</h1>
+        <img
+            class="logo-spin"
+            src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Logo_brand_Adidas.png"
+            width="150px"
+            alt="Adidas"
+        />
+    </div>
+    
+    <!-- Shoes Showcase -->
+    <div id="shoesdiv" class="section">
+        <h1 class="animate__animated animate__pulse animate__infinite">shoes</h1>
+        <p>adidas shoes are known for their quality and performance.</p>
+        <div class="product-wrapper">
+            <img class="hover-jump" style="width: 30%; min-width: 260px;" src="https://assets.adidas.com/images/w_1880,f_auto,q_auto/698e41ae0196408eb16aa7fb008046ad_9366/BB5478_01_standard.jpg" />
+            <img class="hover-jump" style="width: 40%; min-width: 260px;" src="https://brand.assets.adidas.com/image/upload/f_auto,q_auto:best,fl_lossy/football_fw24_f50_launch_plp_x_story_snippet_d_6ef9876973.jpg" />
+        </div>
+    </div>
+    
+    <!-- Shirts Section -->
+    <div id="shirtsdiv" class="section">
+        <h1>shirts</h1>
+        <p>Unmatched style, pure comfort.</p>
+        <div class="product-wrapper">
+            <img class="hover-jump" style="width: 35%; min-width: 260px;" src="https://assets.adidas.com/images/w_600,f_auto,q_auto/970d213c54764c0f9a2daf150099f6a7_9366/Adicolor_Classics_3-Stripes_Tee_White_IA4846_01_laydown.jpg" />
+            <img class="hover-jump" style="width: 35%; min-width: 260px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5IFSXsBJKe_PyUSjVCj68VzTfj7e4avi2Wg&s"/>
+        </div>
+    </div>
+    
+    <!-- Messi Video Zone -->
+    <div id="videomessidiv" class="section">
+        <h1>video</h1>
+        <p>Witness greatness in motion.</p>
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/E7L_PsxMyuE"
+                title="Adidas and Messi unveil new ad 'Golden Hour' signature F50"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share;"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+        
+    <!-- Bags Section -->
+    <div id="bagsdiv" class="section">
+        <h1>bags</h1>
+        <p>Pack heavy. Travel fast.</p>
+        <div class="product-wrapper">
+            <img class="hover-jump" style="width: 35%; min-width: 260px;" src="https://assets.adidas.com/images/w_1880,f_auto,q_auto/0b79b829479046be88edae3e012a3d1f_9366/HG0349_01_00_standard.jpg">
+        </div>
+    </div>
+
+    <!-- Pants Section -->
+    <div id="pantsdiv" class="section">
+        <h1>pants</h1>
+        <p>Designed for athletes on the street or track.</p>
+        <div class="product-wrapper">
+            <img class="hover-jump" style="width: 35%; min-width: 260px;" src="https://shop.maccabi.co.il/wp-content/uploads/2025/07/125.jpg">
+        </div>
+    </div>
+
+    <!-- Hats Section -->
+    <div id="hatsdiv" class="section">
+        <h1>hats</h1>
+        <p>Top off your performance kit.</p>
+        <div class="product-wrapper">
+            <img class="hover-jump" style="width: 35%; min-width: 260px;" src="https://www.misterrunning.com/images/2024-media-09/JN6096_A.jpg">
+        </div>
+    </div>
+
+        <!-- balls section-->
+         <div id="ballsdiv" class="section">
+          <h1>Balls</h1>
+          <p>top of fifa balls.</p>
+          <div class="product-wrapper">
+             <img class="hover-jump" style="width: 35%; min-width: 260px;" src="https://m.media-amazon.com/images/I/81l8wyhQ4dL._AC_UF1000,1000_QL80_.jpg">
+             <img class="hover-jump" style="width: 35%; min-width: 260px;" src="https://soccerlocker.com.au/cdn/shop/files/JH1288_b2b012_plp.png?v=1744007655&width=1080">
+          </div>
+
+          <!--paragraph section-->
+          <div id="paragraphdiv" CLASS="SECTION">
+            <h1>paragraph</h1>
+            <p>adidas is big store in sport,the coumpany made in year 1949
+            It is the holding company for the Adidas Group, which also owns an 8.33% stake in the football club Bayern Munich, and Runtastictrian fitness technology company. Adidas's revenue for 2024 was listed at €23 billion.[3] Adidas is known for its brand image, extensive long origin history for participating in sponsoring athletes, and gear in the FIFA World Cup series. The brand is also recognized for performance innovation of their shoes with ties within sports culture and durability with their focus of sport shoes, clothing, backpacks, and other accessories.
+          </p></div>
+    </div>
+
+    <!-- Rocket Back to Top Button -->
+    <a href="#adidasdiv" id="topBtn">↑</a>
+
+</body>
+</html>

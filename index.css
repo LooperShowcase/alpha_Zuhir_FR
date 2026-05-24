@@ -1,0 +1,152 @@
+/* Smooth scrolling for the whole page */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f4f4;
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit; /* Prevents padding from breaking layout widths */
+}
+
+/* Navbar styling */
+ul {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: black;
+  list-style-type: none;
+  margin: 0;
+  padding: 10px;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* Allows links to wrap on very small screens */
+}
+
+ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 14px 20px;
+  display: block;
+  transition: 0.3s;
+}
+
+ul li a:hover {
+  background-color: #555;
+  border-radius: 8px;
+  transform: scale(1.1);
+}
+
+/* Spacing out sections */
+.section {
+  padding: 100px 20px;
+  min-height: 80vh;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Image Animations */
+.hover-jump {
+  transition: transform 0.3s ease;
+  border-radius: 15px;
+  cursor: pointer;
+  max-width: 100%; /* Ensures images never overflow their containers */
+  height: auto;
+}
+
+.hover-jump:hover {
+  transform: translateY(-20px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.logo-spin:hover {
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Video container shadow */
+.video-container {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  display: inline-block;
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 100%; /* Prevents videos from breaking out of mobile views */
+}
+
+.video-container video, 
+.video-container iframe {
+  display: block;
+  width: 100%; /* Makes the inner video asset responsive */
+  height: auto;
+}
+
+/* Back to Top Button */
+#topBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #000;
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  z-index: 999;
+}
+
+#topBtn:hover {
+  background: #333;
+  transform: scale(1.2);
+}
+
+/* ==========================================================================
+   Media Queries for Responsiveness
+   ========================================================================== */
+
+/* Tablets and smaller screens (e.g., under 768px wide) */
+@media (max-width: 768px) {
+  ul {
+    padding: 5px;
+  }
+  
+  ul li a {
+    padding: 10px 12px; /* Slightly smaller padding so links fit better */
+    font-size: 14px;
+  }
+  
+  .section {
+    padding: 80px 15px; /* Decreases intense padding so content has room */
+  }
+
+  /* Toning down the intense hover jump animation so it doesn't cause glitchy 
+     scrolling on mobile touch screens */
+  .hover-jump:hover {
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+/* Mobile Devices (e.g., under 480px wide) */
+@media (max-width: 480px) {
+  ul {
+    justify-content: space-around; /* Spreads out navigation items evenly */
+  }
+
+  ul li a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  #topBtn {
+    bottom: 15px;
+    right: 15px;
+    padding: 12px; /* Smaller button so it doesn't block content */
+    font-size: 12px;
+  }
+}
